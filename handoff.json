@@ -1,0 +1,7 @@
+{
+  "stored": true,
+  "retrieved": true,
+  "sameDatapack": true,
+  "source": "meko-evidence.json",
+  "note": "One isolated Meko datapack. A separate SDK client retrieved the stored rule in one search. All 1,699 bytes matched ADR-001.md. The original pair of scores used direct text."
+}

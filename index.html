@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f4f5f8">
+  <meta name="description" content="Inspect a local comparison and a separate Meko transfer across two SDK clients. Replay three Claude Code exports on 16 synthetic vacancy cases.">
+  <title>Once Decided · Vacancy export review</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23472bb1'/%3E%3Cpath d='M7 16l6 6 12-13' stroke='%23d8ff84' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="decision.js"></script>
+  <script defer src="report.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to review</a>
+  <header>
+    <div class="wrap mast">
+      <a href="#case/shift" class="brand">
+        <svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40">
+          <path d="M2 7h27v26H2z" fill="#aea1fa"/>
+          <path d="M11 2h27v27H11z" fill="#482bb2"/>
+          <path d="M17 15l5 5 10-11" fill="none" stroke="#ddff90" stroke-width="3.5"/>
+        </svg>
+        Once Decided
+      </a>
+      <nav aria-label="Project views">
+        <a id="lab-link" href="#case/shift" aria-current="page">Test cases</a>
+        <a id="trail-link" href="#handoff">Agent handoff</a>
+      </nav>
+      <a class="open-file" href="ADR-001.md" target="_blank" rel="noopener">ADR-001 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript>This offline review needs JavaScript. The decision and test contract are also available as project files.</noscript>
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Once Decided <span> / </span> Coding agents &amp; ADLC</p>
+        <h1 id="title" tabindex="-1">How many jobs can we prove?</h1>
+        <p id="intro-copy">Three ads can describe one job. One ad can offer three jobs. See how a written rule changes the count, then follow that rule through Meko to a fresh coding session.</p>
+      </div>
+      <aside class="scores" aria-label="Original direct-text comparison">
+        <div><span>Before</span><strong id="before-score">—</strong></div>
+        <div><span>After</span><strong id="after-score">—</strong></div>
+        <p id="score-note"></p>
+      </aside>
+    </div>
+
+    <aside id="handoff-strip" hidden aria-label="Separate Meko experiment">
+      <span class="eyebrow">Separate Meko test</span>
+      <span id="transfer-summary"></span>
+      <strong id="retrieved-score"></strong>
+      <a id="inspect-link" href="#handoff">View evidence →</a>
+    </aside>
+    <section id="lab" aria-label="Test case inspector">
+      <div class="workbench">
+        <article class="input">
+          <div class="topline">
+            <label for="case-select" class="eyebrow" id="case-number">Case</label>
+            <span class="tag">Synthetic data</span>
+          </div>
+          <div class="picker">
+            <select aria-label="Select a test case" id="case-select"></select>
+            <button id="prev" type="button" aria-label="Previous case">←</button>
+            <button id="next" type="button" aria-label="Next case">→</button>
+          </div>
+          <p id="aim"></p>
+          <div class="table-scroll" tabindex="0" aria-label="Source ads" role="region">
+            <table>
+              <caption>Ad inputs for this example</caption>
+              <thead><tr><th>ID</th><th>Employer &amp; role</th><th>Ref.</th><th>Openings</th><th>Verified</th></tr></thead>
+              <tbody id="ads"></tbody>
+            </table>
+          </div>
+          <div class="experiment" id="experiment">
+            <button type="button" id="try" aria-pressed="false">Restore reference L-43</button>
+            <span id="switch-note">Try a second verified listing.</span>
+          </div>
+          <p class="hint">A dash means the source supplied no value. Quotes mark whitespace at the edges of an ID.</p>
+        </article>
+        <article class="output">
+          <div class="topline"><h2 id="output-heading">Reference result</h2><span class="tag" id="result-label">ADR-001</span></div>
+          <div class="outcomes" aria-live="polite">
+            <div><strong id="confirmed"></strong>Confirmed jobs</div>
+            <div><strong id="pending"></strong>Ads to check</div>
+            <div><strong id="total"></strong>Total jobs</div>
+          </div>
+          <h3>How the decision applies</h3>
+          <ul id="reasons"></ul>
+        </article>
+      </div>
+
+      <section class="compare" aria-labelledby="comparison-heading">
+        <div class="topline">
+          <h2 id="comparison-heading">Saved export comparison</h2>
+          <a href="#handoff">Inspect handoff <span aria-hidden="true">→</span></a>
+        </div>
+        <p id="comparison-note"></p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Saved output comparison">
+          <table>
+            <caption>Expected and recorded results for the saved example</caption>
+            <thead><tr><th>Version</th><th>Confirmed jobs</th><th>Unresolved ad IDs</th><th>Total jobs</th><th>Result</th></tr></thead>
+            <tbody id="outputs"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="navigator" aria-labelledby="suite-heading">
+        <h2 id="suite-heading">All synthetic cases</h2>
+        <p id="suite-caption">Select a number to inspect its inputs and result.</p>
+        <div id="suite" role="group" aria-label="All cases"></div>
+      </section>
+    </section>
+
+    <section id="trail" aria-label="Handoff evidence" hidden>
+      <div class="workbench">
+        <section class="input">
+          <h2>How three exports were made</h2>
+          <ol id="trace"></ol>
+          <p id="evidence-note"></p>
+          <a class="action" href="README.md" target="_blank" rel="noopener">Read the experiment notes ↗</a>
+        </section>
+        <section class="output">
+          <div class="topline"><h2>One transfer, two clients</h2><span class="tag">Meko</span></div>
+          <ol id="events"></ol>
+          <p id="match-summary"></p>
+          <a class="action" id="receipt" href="meko-evidence.json" target="_blank" rel="noopener">Read the redacted record ↗</a>
+          <h3>The counting rule · ADR-001</h3>
+          <p>Use the exact employer and reference pair on a verified notice. Titles can change across sites.</p>
+          <p>One agreed count covers the whole group. A missing number can be filled by a matching original. A conflicting count leaves the group unresolved.</p>
+          <p>Keep confirmed positions separate from unresolved ads. Any unresolved ad makes the total unknown.</p>
+          <a class="action" id="rule-case" href="#case/shift">Test the rule →</a>
+        </section>
+      </div>
+      <section class="compare">
+        <h2>What the numbers mean</h2>
+        <p>Each export receives the same inputs. A case passes when all three output fields match independently specified expectations and the inputs stay unchanged. A case can fail more than one field. Each case counts once.</p>
+        <p>The session details above come from the operator’s account. The files below let you check the saved code and results. One comparison cannot establish what caused the difference. This viewer makes no model or Meko calls.</p>
+        <div class="fingerprints" id="digests"></div>
+        <a class="action" href="README.md" target="_blank" rel="noopener">Reproduce the review ↗</a>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap">Once Decided · Synthetic vacancy checks <span>Offline replay · 30 December 2026</span></footer>
+</body>
+</html>
