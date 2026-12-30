@@ -1,0 +1,4 @@
+# Preserve the exact bytes measured by review.cjs, including either line ending.
+* -text
+*.png binary
+*.pdf binary
